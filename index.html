@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Heroes Sales Overview</title>
+  <meta name="description" content="Explore a responsive e-commerce dashboard template with sales charts, orders, and inventory." />
+  <meta name="theme-color" content="#F8F9FC" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body class="bg-canvas text-slate-900 overflow-hidden">
+
+  <noscript><p class="p-4">Enable JavaScript to use the Heroes dashboard.</p></noscript>
+  <div class="flex h-dvh w-full overflow-hidden bg-canvas">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="mobile-sidebar-backdrop" data-click='[["toggleMobileSidebar",false]]' class="fixed inset-0 z-40 bg-slate-900/30 backdrop-blur-[2px] hidden lg:hidden transition-opacity"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="fixed lg:static inset-y-0 left-0 z-50 w-[236px] shrink-0 bg-[#F5F6FA] border-r border-slate-200/70 flex flex-col h-full -translate-x-full lg:translate-x-0">
+
+      <!-- Sidebar Top Brand Row -->
+      <div class="sidebar-header-row flex items-center justify-between px-5 pt-6 pb-5 shrink-0">
+        <button data-click='[["navigateTo","overview"]]' class="flex items-center gap-2.5 group focus:outline-none">
+          <!-- Custom Sharp SVG Brand Emblem (Heroes) -->
+          <div class="w-8 h-8 rounded-[10px] bg-primary-600 flex items-center justify-center shadow-sm group-hover:bg-primary-700 transition-colors shrink-0">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M12 2.5L14.45 9.05L21 11.5L14.45 13.95L12 20.5L9.55 13.95L3 11.5L9.55 9.05L12 2.5Z" fill="#FFFFFF"/>
+              <circle cx="18.5" cy="5.5" r="1.75" fill="#FBBF24"/>
+            </svg>
+          </div>
+          <span class="sidebar-brand-text font-display text-[19px] font-bold tracking-tight text-slate-900">heroes</span>
+        </button>
+
+        <button data-click='[["toggleSidebarCollapse"]]' data-tooltip="Collapse sidebar" class="hidden lg:flex w-7 h-7 items-center justify-center rounded-lg text-slate-400 hover:text-slate-700 hover:bg-white/80 transition-colors" aria-label="Toggle sidebar">
+          <i data-lucide="panel-left" class="w-[17px] h-[17px]"></i>
+        </button>
+        <button data-click='[["toggleMobileSidebar",false]]' class="flex lg:hidden w-7 h-7 items-center justify-center rounded-lg text-slate-400 hover:text-slate-700" aria-label="Close menu">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Sidebar Scrollable Navigation -->
+      <div class="flex-1 overflow-y-auto px-3.5 py-2 space-y-1">
+        <div class="sidebar-section-label px-3 pb-2 text-[10.5px] font-semibold uppercase tracking-wider text-slate-400">MENU</div>
+
+        <nav id="sidebar-nav" class="space-y-1" aria-label="Main Navigation">
+          <button data-click='[["navigateTo","overview"]]' data-nav="overview" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-[13.5px] font-medium transition-all duration-200">
+            <i data-lucide="layout-grid" class="w-[17px] h-[17px] shrink-0"></i>
+            <span class="sidebar-label">Overview</span>
+          </button>
+
+          <button data-click='[["navigateTo","orders"]]' data-nav="orders" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-full text-[13.5px] font-medium transition-all duration-200">
+            <span class="flex items-center gap-3">
+              <i data-lucide="shopping-bag" class="w-[17px] h-[17px] shrink-0"></i>
+              <span class="sidebar-label">Orders</span>
+            </span>
+            <span id="nav-badge-orders" class="sidebar-label text-[11px] font-semibold px-2 py-0.5 rounded-full bg-primary-50 text-primary-600">0</span>
+          </button>
+
+          <button data-click='[["navigateTo","analytics"]]' data-nav="analytics" class="nav-item w-full flex items-center gap-3 px-3.5 py-2.5 rounded-full text-[13.5px] font-medium transition-all duration-200">
+            <i data-lucide="bar-chart-2" class="w-[17px] h-[17px] shrink-0"></i>
+            <span class="sidebar-label">Analytics</span>
+          </button>
+
+          <button data-click='[["navigateTo","customers"]]' data-nav="customers" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-full text-[13.5px] font-medium transition-all duration-200">
+            <span class="flex items-center gap-3">
+              <i data-lucide="users" class="w-[17px] h-[17px] shrink-0"></i>
+              <span class="sidebar-label">Customers</span>
+            </span>
+            <span id="nav-badge-customers" class="sidebar-label text-[11px] font-medium text-slate-400">0</span>
+          </button>
+
+          <button data-click='[["navigateTo","products"]]' data-nav="products" class="nav-item w-full flex items-center justify-between px-3.5 py-2.5 rounded-full text-[13.5px] font-medium transition-all duration-200">
+            <span class="flex items-center gap-3">
+              <i data-lucide="box" class="w-[17px] h-[17px] shrink-0"></i>
+              <span class="sidebar-label">Products</span>
+            </span>
+            <span id="nav-badge-products" class="sidebar-label text-[11px] font-medium text-slate-400">0</span>
+          </button>
+        </nav>
+      </div>
+
+      <!-- Profile and demo information -->
+      <div class="shrink-0 px-3.5 pb-4 pt-3 border-t border-slate-200/60 space-y-2 relative">
+        <button data-click='[["openDemoInfo"]]' class="nav-item w-full flex items-center gap-3 px-3.5 py-2 rounded-full text-[13px] font-medium text-slate-500 hover:text-primary-600 hover:bg-primary-50 transition-colors">
+          <i data-lucide="info" class="w-[16px] h-[16px] shrink-0"></i>
+          <span class="sidebar-label">About this demo</span>
+        </button>
+
+        <!-- User Profile Trigger -->
+        <div class="relative">
+          <button id="profile-menu-btn" data-click='[["toggleDropdown","profile-dropdown"]]' aria-controls="profile-dropdown" aria-expanded="false" class="w-full flex items-center justify-between gap-2.5 px-2.5 py-2 rounded-2xl hover:bg-white/90 transition-colors text-left">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="relative shrink-0">
+                <img
+                  src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=120&q=80"
+                  alt="Store Admin"
+                  data-avatar-name="SA" data-avatar-color="#4F46E5"
+                  class="w-9 h-9 rounded-full object-cover ring-2 ring-white shadow-xs"
+                />
+                <span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-[#F5F6FA]"></span>
+              </div>
+              <div class="sidebar-user-meta min-w-0">
+                <div class="text-[13px] font-semibold text-slate-900 truncate leading-tight">Store admin</div>
+                <div class="text-[11px] text-slate-400 truncate mt-0.5">admin@example.com</div>
+              </div>
+            </div>
+            <i data-lucide="chevron-down" class="sidebar-label w-4 h-4 text-slate-400 shrink-0"></i>
+          </button>
+
+          <!-- Profile Popover Menu -->
+          <div id="profile-dropdown" class="dropdown-panel hidden absolute bottom-full left-0 mb-2 w-[212px] bg-white rounded-2xl border border-slate-200/80 shadow-float p-1.5 z-50">
+            <div class="px-3 py-2 border-b border-slate-100 mb-1">
+              <p class="text-[12px] font-semibold text-slate-800">Heroes Store HQ</p>
+              <p class="text-[11px] text-slate-400">Public demo workspace</p>
+            </div>
+            <button data-click='[["openSettingsModal"],["closeAllDropdowns"]]' class="w-full flex items-center gap-2.5 px-3 py-2 text-[12.5px] text-slate-700 hover:bg-slate-50 rounded-xl transition-colors">
+              <i data-lucide="sliders" class="w-3.5 h-3.5 text-slate-400"></i>
+              Store Preferences
+            </button>
+            <button data-click='[["exportReportCSV"],["closeAllDropdowns"]]' class="w-full flex items-center gap-2.5 px-3 py-2 text-[12.5px] text-slate-700 hover:bg-slate-50 rounded-xl transition-colors">
+              <i data-lucide="download" class="w-3.5 h-3.5 text-slate-400"></i>
+              Download Backup CSV
+            </button>
+            <div class="my-1 border-t border-slate-100"></div>
+            <button data-click='[["confirmResetDefaultData"],["closeAllDropdowns"]]' class="w-full flex items-center gap-2.5 px-3 py-2 text-[12.5px] text-amber-600 hover:bg-amber-50 rounded-xl transition-colors font-medium">
+              <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+              Reset demo data
+            </button>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE AREA (Independent Scroll Container) -->
+    <div id="main-scroll-container" class="flex-1 flex flex-col min-w-0 h-full overflow-y-auto bg-[#FAFBFD]">
+
+      <!-- Dashboard toolbar -->
+      <header class="sticky top-0 z-30 bg-[#FAFBFD]/90 backdrop-blur-md border-b border-slate-200/50 px-5 sm:px-7 py-4">
+        <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-3">
+
+          <!-- Left Cluster: Mobile Hamburger + Page Title + Divider + Global Search Pill -->
+          <div class="flex w-full flex-wrap items-center gap-3 sm:w-auto sm:flex-1 sm:flex-nowrap sm:min-w-[240px]">
+            <button data-click='[["toggleMobileSidebar",true]]' class="lg:hidden w-9 h-9 rounded-full bg-white border border-slate-200/80 flex items-center justify-center text-slate-600 hover:text-primary-600 shadow-xs shrink-0" id="mobile-menu-btn" aria-controls="sidebar" aria-expanded="false" aria-label="Open menu">
+              <i data-lucide="menu" class="w-4 h-4"></i>
+            </button>
+
+            <div class="flex items-center gap-3.5 shrink-0">
+              <h1 id="topbar-title" class="font-display text-[20px] sm:text-[22px] font-bold tracking-tight text-slate-900">Sales overview</h1>
+              <span class="hidden md:inline-block h-5 w-px bg-slate-200"></span>
+            </div>
+
+            <!-- Global Search Pill -->
+            <div class="relative w-full sm:flex-1 sm:max-w-[300px]">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              <input
+                id="global-search-input"
+                type="text"
+                placeholder="Search product, SKU or brand"
+                aria-label="Search dashboard"
+                class="w-full pl-9 pr-8 py-2 text-[13px] bg-white border border-slate-200/80 rounded-full placeholder:text-slate-400 text-slate-800 focus:outline-none focus:border-primary-400 focus:ring-2 focus:ring-primary-100 transition-all shadow-xs"
+              />
+              <button id="global-search-clear" aria-label="Clear search" data-click='[["clearGlobalSearch"]]' class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+                <i data-lucide="x" class="w-3.5 h-3.5"></i>
+              </button>
+
+              <!-- Global Search Live Results Dropdown -->
+              <div id="global-search-results" class="dropdown-panel hidden absolute top-full left-0 mt-2 w-full sm:w-[360px] max-h-[380px] overflow-y-auto bg-white rounded-2xl border border-slate-200/80 shadow-float p-2 z-50"></div>
+            </div>
+          </div>
+
+          <!-- Right Cluster: Notification Bell + Badge | Period Dropdown | Primary Export Button -->
+          <div class="ml-auto flex items-center gap-2.5 shrink-0">
+
+            <!-- Notification Bell + Unread Pill Counter -->
+            <div class="relative flex items-center gap-1.5">
+              <button
+                data-click='[["toggleDropdown","notif-dropdown"]]' aria-controls="notif-dropdown" aria-expanded="false"
+                data-tooltip="Notifications"
+                class="w-9 h-9 rounded-full bg-white border border-slate-200/80 flex items-center justify-center text-slate-600 hover:text-primary-600 hover:border-primary-200 transition-all shadow-xs"
+                aria-label="Notifications"
+              >
+                <i data-lucide="bell" class="w-4 h-4"></i>
+              </button>
+              <button
+                id="notif-count-badge" aria-label="Unread notifications"
+                data-click='[["toggleDropdown","notif-dropdown"]]' aria-controls="notif-dropdown" aria-expanded="false"
+                class="px-2 py-0.5 rounded-full bg-primary-50 text-primary-600 text-[11px] font-bold border border-primary-100 hover:bg-primary-100 transition-colors"
+              >+4</button>
+
+              <!-- Notifications Panel -->
+              <div id="notif-dropdown" class="dropdown-panel hidden absolute right-0 top-full mt-2.5 w-[340px] bg-white rounded-2xl border border-slate-200/80 shadow-float z-50 overflow-hidden">
+                <div class="flex items-center justify-between px-4 py-3 border-b border-slate-100">
+                  <div class="flex items-center gap-2">
+                    <span class="text-[13.5px] font-semibold text-slate-900">Notifications</span>
+                    <span id="notif-panel-pill" class="text-[10.5px] font-semibold px-2 py-0.5 rounded-full bg-primary-50 text-primary-600">4 new</span>
+                  </div>
+                  <button data-click='[["markAllNotificationsRead"]]' class="text-[11.5px] font-medium text-primary-600 hover:text-primary-700">Mark all read</button>
+                </div>
+                <div id="notif-list" class="max-h-[310px] overflow-y-auto divide-y divide-slate-100"></div>
+              </div>
+            </div>
+
+            <!-- Global Time Period Filter Dropdown -->
+            <div class="relative">
+              <button
+                id="global-period-btn"
+                data-click='[["toggleDropdown","global-period-dropdown"]]' aria-controls="global-period-dropdown" aria-expanded="false"
+                class="flex items-center gap-2 px-3.5 py-2 rounded-full bg-white border border-slate-200/80 text-[12.5px] font-medium text-slate-700 hover:border-primary-200 hover:text-slate-900 transition-all shadow-xs"
+              >
+                <span id="global-period-label">This month</span>
+                <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400"></i>
+              </button>
+              <div id="global-period-dropdown" class="dropdown-panel hidden absolute right-0 top-full mt-2 w-40 bg-white rounded-2xl border border-slate-200/80 shadow-float p-1.5 z-50">
+                <button data-click='[["setGlobalPeriod","This week"]]' class="period-opt w-full text-left px-3 py-2 text-[12.5px] rounded-xl hover:bg-primary-50 hover:text-primary-700 transition-colors">This week</button>
+                <button data-click='[["setGlobalPeriod","This month"]]' class="period-opt w-full text-left px-3 py-2 text-[12.5px] rounded-xl hover:bg-primary-50 hover:text-primary-700 transition-colors">This month</button>
+                <button data-click='[["setGlobalPeriod","This quarter"]]' class="period-opt w-full text-left px-3 py-2 text-[12.5px] rounded-xl hover:bg-primary-50 hover:text-primary-700 transition-colors">This quarter</button>
+                <button data-click='[["setGlobalPeriod","This year"]]' class="period-opt w-full text-left px-3 py-2 text-[12.5px] rounded-xl hover:bg-primary-50 hover:text-primary-700 transition-colors">This year</button>
+              </div>
+            </div>
+
+            <!-- Primary CTA Button: Export report (Royal Indigo Pill) -->
+            <button
+              data-click='[["openExportModal"]]'
+              aria-label="Export report" class="flex items-center gap-2 px-4 py-2 rounded-full bg-primary-600 hover:bg-primary-700 active:scale-[0.98] text-white text-[12.5px] font-semibold shadow-sm hover:shadow-md transition-all"
+            >
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              <span class="hidden sm:inline">Export report</span>
+            </button>
+          </div>
+
+        </div>
+      </header>
+
+      <!-- DYNAMIC SPA PAGE CONTENT -->
+      <main id="page-content" class="flex-1 px-5 sm:px-7 py-5 max-w-[1440px] w-full mx-auto space-y-5 pb-12"></main>
+
+      <!-- Subtle Footer -->
+      <footer class="px-5 sm:px-7 py-4 border-t border-slate-200/50 text-[11.5px] text-slate-400 max-w-[1440px] w-full mx-auto flex flex-wrap items-center justify-between gap-2">
+        <span>Heroes Commerce · Demo dashboard</span>
+        <div class="flex items-center gap-3">
+          <span class="inline-flex items-center gap-1.5 text-emerald-600 font-medium">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            Sample data stored in this browser
+          </span>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- UNIVERSAL MODAL CONTAINER (Create / Edit / Confirm / Export / Settings) -->
+  <div id="modal-overlay" data-click='[["closeModal"]]' data-backdrop class="fixed inset-0 z-50 hidden bg-slate-900/40 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div id="modal-container" role="dialog" aria-modal="true" aria-labelledby="modal-title" class="modal-panel bg-white w-full max-w-lg rounded-3xl border border-slate-200/80 shadow-float overflow-hidden max-h-[90vh] flex flex-col">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100 shrink-0">
+        <h3 id="modal-title" class="font-display text-[17px] font-bold text-slate-900">Modal Title</h3>
+        <button data-click='[["closeModal"]]' class="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors" aria-label="Close modal">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="modal-body" class="p-6 overflow-y-auto flex-1"></div>
+    </div>
+  </div>
+
+  <!-- SLIDE-OVER DETAIL DRAWER -->
+  <div id="drawer-overlay" data-click='[["closeDrawer"]]' data-backdrop class="fixed inset-0 z-50 hidden bg-slate-900/35 backdrop-blur-[2px] flex justify-end">
+    <div id="drawer-container" role="dialog" aria-modal="true" aria-labelledby="drawer-title" class="drawer-panel bg-white w-full max-w-md h-full shadow-float border-l border-slate-200/80 flex flex-col">
+      <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100 shrink-0">
+        <div>
+          <p id="drawer-subtitle" class="text-[11px] font-semibold uppercase tracking-wider text-primary-600">Details</p>
+          <h3 id="drawer-title" class="font-display text-[17px] font-bold text-slate-900">Record Overview</h3>
+        </div>
+        <button data-click='[["closeDrawer"]]' class="w-8 h-8 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors" aria-label="Close drawer">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div id="drawer-body" class="p-6 overflow-y-auto flex-1 space-y-5"></div>
+      <div id="drawer-footer" class="px-6 py-4 border-t border-slate-100 bg-slate-50/60 flex items-center justify-end gap-2.5 shrink-0"></div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION STACK -->
+  <div id="toast-container" role="status" aria-atomic="false" class="fixed bottom-5 right-5 z-[70] flex flex-col gap-2.5 pointer-events-none max-w-sm w-full"></div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

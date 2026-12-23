@@ -1,0 +1,195 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: #4F46E5;
+  --primary-hover: #4338CA;
+  --accent: #F59E0B;
+  --canvas: #F8F9FC;
+  --surface: #FFFFFF;
+  --border-soft: #EEF0F6;
+  --ease-saas: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--canvas);
+  color: #111827;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Slim Scrollbar matching Royal Indigo theme */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #D6DAE8;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #818CF8;
+}
+
+/* Clean SaaS Animations */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes drawerSlideIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(20px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.animate-stagger {
+  animation: fadeSlideUp 0.42s var(--ease-saas) both;
+}
+.stagger-1 { animation-delay: 0.03s; }
+.stagger-2 { animation-delay: 0.07s; }
+.stagger-3 { animation-delay: 0.11s; }
+.stagger-4 { animation-delay: 0.15s; }
+.stagger-5 { animation-delay: 0.19s; }
+.stagger-6 { animation-delay: 0.23s; }
+
+.modal-panel {
+  animation: modalPop 0.24s var(--ease-saas) both;
+}
+.drawer-panel {
+  animation: drawerSlideIn 0.28s var(--ease-saas) both;
+}
+.toast-item {
+  animation: toastSlideIn 0.28s var(--ease-saas) both;
+}
+
+/* Interactive Card Micro-lift */
+.saas-card {
+  transition: transform 0.24s var(--ease-saas), box-shadow 0.24s var(--ease-saas), border-color 0.24s var(--ease-saas);
+}
+.saas-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -8px rgba(79, 70, 229, 0.10), 0 2px 6px -2px rgba(15, 23, 42, 0.04);
+  border-color: #E0E7FF;
+}
+
+/* Sidebar collapse transitions */
+#sidebar {
+  transition: width 0.26s var(--ease-saas), transform 0.26s var(--ease-saas);
+}
+#sidebar.collapsed {
+  width: 78px;
+}
+#sidebar.collapsed .sidebar-label,
+#sidebar.collapsed .sidebar-brand-text,
+#sidebar.collapsed .sidebar-user-meta,
+#sidebar.collapsed .sidebar-section-label {
+  display: none;
+}
+#sidebar.collapsed .nav-item {
+  justify-content: center;
+  padding-left: 0;
+  padding-right: 0;
+}
+#sidebar.collapsed .sidebar-header-row {
+  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Tooltip styling for icon-only buttons */
+[data-tooltip] {
+  position: relative;
+}
+[data-tooltip]:hover::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: #111827;
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 500;
+  padding: 4px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 60;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Active Sort Header */
+th.sortable {
+  cursor: pointer;
+  user-select: none;
+}
+th.sortable:hover {
+  color: #4F46E5;
+}
+
+:is(a, button, input, select, textarea):focus:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+@media (max-width: 1023px) {
+  #sidebar:not(.is-mobile-open) { visibility: hidden; }
+}
+
+@media (max-width: 639px) {
+  #notif-dropdown {
+    position: fixed;
+    inset-inline: 1rem;
+    top: calc(100% - 0.5rem);
+    width: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
