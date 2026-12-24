@@ -181,7 +181,7 @@ export function renderOrdersTable(mountId, tableKey, applyOverviewCrossFilter) {
         <thead>
           <tr class="border-b border-slate-100 bg-slate-50/60 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
             <th class="py-3 pl-5 pr-2 w-10">
-              <input type="checkbox" ${allChecked ? 'checked' : ''} data-change="${actions(['toggleSelectAllPage', tableKey, pageIds.join(',')])}" class="rounded border-slate-300 text-primary-600 focus:ring-primary-500 cursor-pointer" />
+              <input aria-label="Select all orders on this page" type="checkbox" ${allChecked ? 'checked' : ''} data-change="${actions(['toggleSelectAllPage', tableKey, pageIds.join(',')])}" class="rounded border-slate-300 text-primary-600 focus:ring-primary-500 cursor-pointer" />
             </th>
             <th class="py-3 px-3 sortable" scope="col"><button type="button" data-click="${actions(['setTableSort', tableKey, 'id'])}" class="w-full text-inherit text-left">Order ID ${sortIcon(tableKey, 'id')}</button></th>
             <th class="py-3 px-3 sortable" scope="col"><button type="button" data-click="${actions(['setTableSort', tableKey, 'customer'])}" class="w-full text-inherit text-left">Customer ${sortIcon(tableKey, 'customer')}</button></th>
@@ -198,7 +198,7 @@ export function renderOrdersTable(mountId, tableKey, applyOverviewCrossFilter) {
             return `
               <tr class="hover:bg-primary-50/25 transition-colors group">
                 <td class="py-3 pl-5 pr-2">
-                  <input type="checkbox" ${st.selected.has(o.id) ? 'checked' : ''} data-change="${actions(['toggleRowSelection', tableKey, o.id])}" class="rounded border-slate-300 text-primary-600 focus:ring-primary-500 cursor-pointer" />
+                  <input aria-label="Select order ${escapeHTML(o.id)}" type="checkbox" ${st.selected.has(o.id) ? 'checked' : ''} data-change="${actions(['toggleRowSelection', tableKey, o.id])}" class="rounded border-slate-300 text-primary-600 focus:ring-primary-500 cursor-pointer" />
                 </td>
                 <td class="py-3 px-3 font-semibold text-primary-600 cursor-pointer hover:underline" data-click="${actions(['openDetailDrawer', 'order', o.id])}">${escapeHTML(o.id)}</td>
                 <td class="py-3 px-3">
@@ -226,13 +226,13 @@ export function renderOrdersTable(mountId, tableKey, applyOverviewCrossFilter) {
                 </td>
                 <td class="py-3 pl-3 pr-5 text-right">
                   <div class="inline-flex items-center gap-1">
-                    <button data-click="${actions(['openDetailDrawer', 'order', o.id])}" data-tooltip="View detail" class="w-7 h-7 rounded-lg flex items-center justify-center text-slate-400 hover:text-primary-600 hover:bg-primary-50 transition-colors">
+                    <button aria-label="View details for order ${escapeHTML(o.id)}" data-click="${actions(['openDetailDrawer', 'order', o.id])}" data-tooltip="View detail" class="w-7 h-7 rounded-lg flex items-center justify-center text-slate-400 hover:text-primary-600 hover:bg-primary-50 transition-colors">
                       <i data-lucide="eye" class="w-3.5 h-3.5"></i>
                     </button>
-                    <button data-click="${actions(['openOrderFormModal', o.id])}" data-tooltip="Edit order" class="w-7 h-7 rounded-lg flex items-center justify-center text-slate-400 hover:text-amber-600 hover:bg-amber-50 transition-colors">
+                    <button aria-label="Edit order ${escapeHTML(o.id)}" data-click="${actions(['openOrderFormModal', o.id])}" data-tooltip="Edit order" class="w-7 h-7 rounded-lg flex items-center justify-center text-slate-400 hover:text-amber-600 hover:bg-amber-50 transition-colors">
                       <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
                     </button>
-                    <button data-click="${actions(['confirmDeleteEntity', 'orders', o.id, o.id])}" data-tooltip="Delete" class="w-7 h-7 rounded-lg flex items-center justify-center text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors">
+                    <button aria-label="Delete order ${escapeHTML(o.id)}" data-click="${actions(['confirmDeleteEntity', 'orders', o.id, o.id])}" data-tooltip="Delete" class="w-7 h-7 rounded-lg flex items-center justify-center text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors">
                       <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                     </button>
                   </div>
@@ -313,7 +313,7 @@ export function renderProductsTable() {
         <thead>
           <tr class="border-b border-slate-100 bg-slate-50/60 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
             <th class="py-3 pl-5 pr-2 w-10">
-              <input type="checkbox" ${allChecked ? 'checked' : ''} data-change="${actions(['toggleSelectAllPage', 'products', pageIds.join(',')])}" class="rounded border-slate-300 text-primary-600 cursor-pointer" />
+              <input aria-label="Select all products on this page" type="checkbox" ${allChecked ? 'checked' : ''} data-change="${actions(['toggleSelectAllPage', 'products', pageIds.join(',')])}" class="rounded border-slate-300 text-primary-600 cursor-pointer" />
             </th>
             <th class="py-3 px-3 sortable" scope="col"><button type="button" data-click="${actions(['setTableSort', 'products', 'name'])}" class="w-full text-inherit text-left">Product ${sortIcon('products', 'name')}</button></th>
             <th class="py-3 px-3 sortable" scope="col"><button type="button" data-click="${actions(['setTableSort', 'products', 'category'])}" class="w-full text-inherit text-left">Category ${sortIcon('products', 'category')}</button></th>
@@ -330,7 +330,7 @@ export function renderProductsTable() {
             return `
               <tr class="hover:bg-primary-50/25 transition-colors">
                 <td class="py-3 pl-5 pr-2">
-                  <input type="checkbox" ${st.selected.has(p.id) ? 'checked' : ''} data-change="${actions(['toggleRowSelection', 'products', p.id])}" class="rounded border-slate-300 text-primary-600 cursor-pointer" />
+                  <input aria-label="Select product ${escapeHTML(p.name)}" type="checkbox" ${st.selected.has(p.id) ? 'checked' : ''} data-change="${actions(['toggleRowSelection', 'products', p.id])}" class="rounded border-slate-300 text-primary-600 cursor-pointer" />
                 </td>
                 <td class="py-3 px-3">
                   <div class="flex items-center gap-3 cursor-pointer" data-click="${actions(['openDetailDrawer', 'product', p.id])}">
@@ -357,13 +357,13 @@ export function renderProductsTable() {
                 <td class="py-3 px-3 text-slate-600 font-medium">${formatNumber(p.sales)}</td>
                 <td class="py-3 pl-3 pr-5 text-right">
                   <div class="inline-flex items-center gap-1">
-                    <button data-click="${actions(['openDetailDrawer', 'product', p.id])}" data-tooltip="View detail" class="w-7 h-7 rounded-lg flex items-center justify-center text-slate-400 hover:text-primary-600 hover:bg-primary-50">
+                    <button aria-label="View details for product ${escapeHTML(p.name)}" data-click="${actions(['openDetailDrawer', 'product', p.id])}" data-tooltip="View detail" class="w-7 h-7 rounded-lg flex items-center justify-center text-slate-400 hover:text-primary-600 hover:bg-primary-50">
                       <i data-lucide="eye" class="w-3.5 h-3.5"></i>
                     </button>
-                    <button data-click="${actions(['openProductFormModal', p.id])}" data-tooltip="Edit product" class="w-7 h-7 rounded-lg flex items-center justify-center text-slate-400 hover:text-amber-600 hover:bg-amber-50">
+                    <button aria-label="Edit product ${escapeHTML(p.name)}" data-click="${actions(['openProductFormModal', p.id])}" data-tooltip="Edit product" class="w-7 h-7 rounded-lg flex items-center justify-center text-slate-400 hover:text-amber-600 hover:bg-amber-50">
                       <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
                     </button>
-                    <button data-click="${actions(['confirmDeleteEntity', 'products', p.id, p.name])}" data-tooltip="Delete" class="w-7 h-7 rounded-lg flex items-center justify-center text-slate-400 hover:text-rose-600 hover:bg-rose-50">
+                    <button aria-label="Delete product ${escapeHTML(p.name)}" data-click="${actions(['confirmDeleteEntity', 'products', p.id, p.name])}" data-tooltip="Delete" class="w-7 h-7 rounded-lg flex items-center justify-center text-slate-400 hover:text-rose-600 hover:bg-rose-50">
                       <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                     </button>
                   </div>
@@ -434,7 +434,7 @@ export function renderCustomersTable() {
         <thead>
           <tr class="border-b border-slate-100 bg-slate-50/60 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
             <th class="py-3 pl-5 pr-2 w-10">
-              <input type="checkbox" ${allChecked ? 'checked' : ''} data-change="${actions(['toggleSelectAllPage', 'customers', pageIds.join(',')])}" class="rounded border-slate-300 text-primary-600 cursor-pointer" />
+              <input aria-label="Select all customers on this page" type="checkbox" ${allChecked ? 'checked' : ''} data-change="${actions(['toggleSelectAllPage', 'customers', pageIds.join(',')])}" class="rounded border-slate-300 text-primary-600 cursor-pointer" />
             </th>
             <th class="py-3 px-3 sortable" scope="col"><button type="button" data-click="${actions(['setTableSort', 'customers', 'name'])}" class="w-full text-inherit text-left">Customer ${sortIcon('customers', 'name')}</button></th>
             <th class="py-3 px-3 sortable" scope="col"><button type="button" data-click="${actions(['setTableSort', 'customers', 'location'])}" class="w-full text-inherit text-left">Location ${sortIcon('customers', 'location')}</button></th>
@@ -448,7 +448,7 @@ export function renderCustomersTable() {
           ${pageRows.length ? pageRows.map(c => `
             <tr class="hover:bg-primary-50/25 transition-colors">
               <td class="py-3 pl-5 pr-2">
-                <input type="checkbox" ${st.selected.has(c.id) ? 'checked' : ''} data-change="${actions(['toggleRowSelection', 'customers', c.id])}" class="rounded border-slate-300 text-primary-600 cursor-pointer" />
+                <input aria-label="Select customer ${escapeHTML(c.name)}" type="checkbox" ${st.selected.has(c.id) ? 'checked' : ''} data-change="${actions(['toggleRowSelection', 'customers', c.id])}" class="rounded border-slate-300 text-primary-600 cursor-pointer" />
               </td>
               <td class="py-3 px-3">
                 <div class="flex items-center gap-2.5 cursor-pointer" data-click="${actions(['openDetailDrawer', 'customer', c.id])}">
@@ -467,13 +467,13 @@ export function renderCustomersTable() {
               </td>
               <td class="py-3 pl-3 pr-5 text-right">
                 <div class="inline-flex items-center gap-1">
-                  <button data-click="${actions(['openDetailDrawer', 'customer', c.id])}" data-tooltip="View profile" class="w-7 h-7 rounded-lg flex items-center justify-center text-slate-400 hover:text-primary-600 hover:bg-primary-50">
+                  <button aria-label="View profile for ${escapeHTML(c.name)}" data-click="${actions(['openDetailDrawer', 'customer', c.id])}" data-tooltip="View profile" class="w-7 h-7 rounded-lg flex items-center justify-center text-slate-400 hover:text-primary-600 hover:bg-primary-50">
                     <i data-lucide="eye" class="w-3.5 h-3.5"></i>
                   </button>
-                  <button data-click="${actions(['openCustomerFormModal', c.id])}" data-tooltip="Edit" class="w-7 h-7 rounded-lg flex items-center justify-center text-slate-400 hover:text-amber-600 hover:bg-amber-50">
+                  <button aria-label="Edit customer ${escapeHTML(c.name)}" data-click="${actions(['openCustomerFormModal', c.id])}" data-tooltip="Edit" class="w-7 h-7 rounded-lg flex items-center justify-center text-slate-400 hover:text-amber-600 hover:bg-amber-50">
                     <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
                   </button>
-                  <button data-click="${actions(['confirmDeleteEntity', 'customers', c.id, c.name])}" data-tooltip="Delete" class="w-7 h-7 rounded-lg flex items-center justify-center text-slate-400 hover:text-rose-600 hover:bg-rose-50">
+                  <button aria-label="Delete customer ${escapeHTML(c.name)}" data-click="${actions(['confirmDeleteEntity', 'customers', c.id, c.name])}" data-tooltip="Delete" class="w-7 h-7 rounded-lg flex items-center justify-center text-slate-400 hover:text-rose-600 hover:bg-rose-50">
                     <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                   </button>
                 </div>
@@ -544,7 +544,7 @@ export function renderCampaignsTable() {
         <thead>
           <tr class="border-b border-slate-100 bg-slate-50/60 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
             <th class="py-3 pl-5 pr-2 w-10">
-              <input type="checkbox" ${allChecked ? 'checked' : ''} data-change="${actions(['toggleSelectAllPage', 'campaigns', pageIds.join(',')])}" class="rounded border-slate-300 text-primary-600 cursor-pointer" />
+              <input aria-label="Select all campaigns on this page" type="checkbox" ${allChecked ? 'checked' : ''} data-change="${actions(['toggleSelectAllPage', 'campaigns', pageIds.join(',')])}" class="rounded border-slate-300 text-primary-600 cursor-pointer" />
             </th>
             <th class="py-3 px-3 sortable" scope="col"><button type="button" data-click="${actions(['setTableSort', 'campaigns', 'channel'])}" class="w-full text-inherit text-left">Channel & Campaign ${sortIcon('campaigns', 'channel')}</button></th>
             <th class="py-3 px-3 sortable" scope="col"><button type="button" data-click="${actions(['setTableSort', 'campaigns', 'visits'])}" class="w-full text-inherit text-left">Visits ${sortIcon('campaigns', 'visits')}</button></th>
@@ -559,7 +559,7 @@ export function renderCampaignsTable() {
           ${pageRows.length ? pageRows.map(c => `
             <tr class="hover:bg-primary-50/25 transition-colors">
               <td class="py-3 pl-5 pr-2">
-                <input type="checkbox" ${st.selected.has(c.id) ? 'checked' : ''} data-change="${actions(['toggleRowSelection', 'campaigns', c.id])}" class="rounded border-slate-300 text-primary-600 cursor-pointer" />
+                <input aria-label="Select campaign ${escapeHTML(c.campaign)}" type="checkbox" ${st.selected.has(c.id) ? 'checked' : ''} data-change="${actions(['toggleRowSelection', 'campaigns', c.id])}" class="rounded border-slate-300 text-primary-600 cursor-pointer" />
               </td>
               <td class="py-3 px-3">
                 <div class="font-semibold text-slate-800">${escapeHTML(c.campaign)}</div>
@@ -574,10 +574,10 @@ export function renderCampaignsTable() {
               </td>
               <td class="py-3 pl-3 pr-5 text-right">
                 <div class="inline-flex items-center gap-1">
-                  <button data-click="${actions(['openCampaignFormModal', c.id])}" data-tooltip="Edit" class="w-7 h-7 rounded-lg flex items-center justify-center text-slate-400 hover:text-amber-600 hover:bg-amber-50">
+                  <button aria-label="Edit campaign ${escapeHTML(c.campaign)}" data-click="${actions(['openCampaignFormModal', c.id])}" data-tooltip="Edit" class="w-7 h-7 rounded-lg flex items-center justify-center text-slate-400 hover:text-amber-600 hover:bg-amber-50">
                     <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
                   </button>
-                  <button data-click="${actions(['confirmDeleteEntity', 'campaigns', c.id, c.campaign])}" data-tooltip="Delete" class="w-7 h-7 rounded-lg flex items-center justify-center text-slate-400 hover:text-rose-600 hover:bg-rose-50">
+                  <button aria-label="Delete campaign ${escapeHTML(c.campaign)}" data-click="${actions(['confirmDeleteEntity', 'campaigns', c.id, c.campaign])}" data-tooltip="Delete" class="w-7 h-7 rounded-lg flex items-center justify-center text-slate-400 hover:text-rose-600 hover:bg-rose-50">
                     <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
                   </button>
                 </div>
