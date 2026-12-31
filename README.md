@@ -1,5 +1,7 @@
 # Heroes Sales Overview
 
+Dibuat oleh [Lalu Arif Trasna Ashari](https://github.com/LALUARIFTA)
+
 A responsive storefront dashboard template built with JavaScript, Tailwind CSS, and Chart.js. Explore sales KPIs, orders, campaigns, customers, and inventory without an account or backend.
 
 [Open the live demo](https://laluarifta.github.io/heroes-sales-overview/) · [Use this template](https://github.com/LALUARIFTA/heroes-sales-overview/generate)
